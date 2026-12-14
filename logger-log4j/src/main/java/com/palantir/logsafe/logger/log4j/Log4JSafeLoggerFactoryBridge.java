@@ -52,6 +52,11 @@ public final class Log4JSafeLoggerFactoryBridge implements SafeLoggerFactoryBrid
 
     private static boolean isLog4jCoreAvailable() {
         try {
+            Class.forName(
+                    "org.apache.logging.log4j.core.LoggerContext",
+                    false,
+                    Log4JSafeLoggerFactoryBridge.class.getClassLoader());
+            LogManager.getFactory();
             Class.forName("org.apache.logging.log4j.core.LoggerContext");
             return true;
         } catch (Throwable ignored) {
